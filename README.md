@@ -9,15 +9,15 @@ After discovering that the **CrewChief team** will no longer update the Classes/
 - **Missing Classes/Groups**: I added all previously missing Classes/Groups to CrewChief.
 - **Performance Index**: Each Group now includes a comment with its current **Performance Index** (Source: [KW Studios Forum](https://forum.kw-studios.com/index.php?threads/performance-index.10084/page-6#post-252538)).
 
-### Important Changes - only affects the R3E-Only-Version (Option 1)
+~~### Important Changes - only affects the R3E-Only-Version (Option 1)~~
 
-- **Official Naming**: I updated all Group/Class names to their official titles based on reliable sources like Wikipedia and Google. While I triple-checked for accuracy, there may still be errors, as I’m only human!
-- **Class/Group Identification**: Due to the renaming, CrewChief will no longer display the opponent's class. Personally, I prioritize having the updated and correct Classes over this feature.
-- **The R3E-Only-Version**: I have deleted references to other games in the JSON file. However, it’s possible that if this JSON lacks this data, CrewChief may reference the standard JSON in the Program Files folder. **Note:** This has not been tested!
+~~- **Official Naming**: I updated all Group/Class names to their official titles based on reliable sources like Wikipedia and Google. While I triple-checked for accuracy, there may still be errors, as I’m only human!~~
+~~- **Class/Group Identification**: Due to the renaming, CrewChief will no longer display the opponent's class. Personally, I prioritize having the updated and correct Classes over this feature.~~
+~~- **The R3E-Only-Version**: I have deleted references to other games in the JSON file. However, it’s possible that if this JSON lacks this data, CrewChief may reference the standard JSON in the Program Files folder. **Note:** This has not been tested!~~
 
-### Notes on Newly Added Classes
+~~### Notes on Newly Added Classes~~
 
-- For all newly added Classes, I have included a comment indicating that **further data is required** (e.g., brake material and temperatures). Unfortunately, I couldn’t find this information since R3E lacks data in this area. I'm curious how the original CrewChief team sourced it!
+~~- For all newly added Classes, I have included a comment indicating that **further data is required** (e.g., brake material and temperatures). Unfortunately, I couldn’t find this information since R3E lacks data in this area. I'm curious how the original CrewChief team sourced it!~~
 
 ### Installation Instructions
 

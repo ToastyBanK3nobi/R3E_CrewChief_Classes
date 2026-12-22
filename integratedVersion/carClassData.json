@@ -1,22 +1,22 @@
 ########################################################################################
 # The car classes definition json file.
 #
-# This is still WIP, but the format is pretty straightforward. A car class will
-# inherit the defaults values for things if they're not specified. 
+# The format is pretty straightforward. A car class will
+# inherit the default values for things if they're not specified. 
 #
 # The valid params are:
 # {
-#    "carClassEnum": this is the built-in car class group (see complete list below). It must match on of these built in types.
+#    "carClassEnum": this is the built-in car class group. Originally had to be defined in CarData.cs but that is no longer required, the name is used.
 #    "pCarsClassNames": this is a comma (,) separated array of pCars classnames. * or ? denote wildcards. The app searches for classes which have full matches before considering wildcards
-#    "rf2ClassNames": as above, for rFactor2
 #    "rf2ClassNames": as above, for rFactor2
 #    "lmuClassNames": as above, for Le Mans Unlimited
 #    "gtr2ClassNames": as above, for GTR2
 #    "rf1ClassNames": as above, for rFactor1, AMS, GSC, FTruck, and other RF1 based games (the Reiza games)
 #    "acClassNames": as above, for Assetto Corsa
-#    "raceroomClassIds": this is an array of integers or R3E class IDs  
+#    "aceCarNames": as above, for Assetto Corsa Evo
+#    "raceroomClassIds": this is an array of integers or R3E class IDs, extracted from steamapps\common\raceroom racing experience\Game\GameData\General\r3e-data.json
 #    "iracingCarIds": this is an array of integers or iRacing car IDs. Consult https://members-ng.iracing.com/data/car/get for more details.
-#    "brakeType": can be "Carbon", "Ceramic", "Iron_Race" or "Iron_Road"
+#    "brakeType": can be "Carbon", "Ceramic", "Iron_Race" or "Iron_Road" (defined in CarData.cs)
 #    "maxColdBrakeTemp": used to override cold brake temperature (celsius) upper threshold.  Specifies max temperature at which brakes are still considered cold.  If not specified, comes from the built in brakeType.
 #    "maxWarmBrakeTemp": used to override warm (ok) brake temperature (celsius) upper threshold.  Specifies max temperature at which brakes are still considered warm/ok.  Above that value, brakes are overheating.  If not specified, comes from the built in brakeType.
 #    "maxHotBrakeTemp":  used to override hot brake temperature (celsius) upper threshold.  Specifies max temperature at which brake are still considered hot.  Above that value, brakes are "cooking".  If not specified, comes from the built in brakeType.
@@ -49,6 +49,9 @@
 #    "isRefuelingAllowed": if true, this series allows refueling.
 #    "preferNameForOrderMessages": if true, will refer the driver name over the car number in order messages (FCY, SC phase, rolling start, formation etc.)
 #}
+#
+# Also SimilarPerformanceClasses which has lists of carClassEnums which should 
+# be treated as the same class.
 #
 # The default values are:
 # {
@@ -100,8 +103,6 @@
 #        maxHotCarbonBrakeTemp: 1500
 #
 #
-# Crew Chief built-in car classes are defined in the CarData.cs source code and change with each release.
-#
 # Car classes can skip an entry if they're using the default - e.g. most cars
 # skip defaultTyreType so they use Unknown_Race - this is only overridden in
 # road cars.
@@ -120,14 +121,10 @@
 # defined in this file and found in install_dir, then classes in the My Documents
 # version override and add to the default classes.
 ########################################################################################
-/**R3E-Index Date is 5th Jan 2025**/
 {
   "CarClasses": [
     {
-      /**R3E-Index: 161**/
-      /**FIA Super Touring**/
       "carClassEnum": "GT1X",
-      "raceroomClassIds": [ 1710 ],
       "pCarsClassNames": [ "GT1X" ],
       "brakeType": "Ceramic",
       "timesInHundredths": true,
@@ -135,12 +132,15 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 68**/
-      /**FIA GROUP GT1**/
       "carClassEnum": "GT1",
+      /*
+      PERF-INDEX 331
+      GTR 1
+      */
       "raceroomClassIds": [ 1687 ],
       "pCarsClassNames": [ "GT1" ],
-      "ams2ClassNames": [ "GT1" ],
+      "ams2ClassNames": [ "GT1*" ],
+      "pmrClassNames": [ "GT1" ],
       "rf2ClassNames": [ "*GT1*" ],
       "acClassNames": [ "*GT1*", "rss_gt_tornado_v12", "rss_gt_vortex_v10", "rss_gt_ferruccio_55", "rss_gt_*" ],
       "brakeType": "Ceramic",
@@ -149,28 +149,39 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 75**/
-      /**FIA GROUP GT2 2010s**/
       "carClassEnum": "GT2",
+      /*
+      PERF-INDEX 336
+      GTR 2
+      */
       "raceroomClassIds": [ 1704 ],
+      "ams2ClassNames": [ "GT2*" ],
       "pCarsClassNames": [ "GT2" ],
       "rf2ClassNames": [ "*GT2*" ],
       "acClassNames": [ "p4-5_2011", "*GT2*" ],
+      "aceCarNames": [ "Maserati GT2", "Mercedes-AMG GT2", "*GT2*" ],
       "brakeType": "Ceramic",
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL",
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 66**/
-      /**AOC/FIA GTE & IMSA GTLM**/
       "carClassEnum": "GTE",
+      /*
+      PERF-INDEX 325
+      GTE
+      */
       "raceroomClassIds": [ 8600 ],
       "pCarsClassNames": [ "*GTE*" ],
       "rf2ClassNames": [ "*GTE*", "URD_EGT_Darche", "URD_EGT_AM", "URD_EGT_Bayro", "URD_EGT_Ferruccio", "URD_EGT_Venom", "URD_EGT_C7R" ],
+      "lmuClassNames": [ "*GTE" ],
       "acClassNames": [ "ks_lamborghini_huracan_st", "ks_glickenhaus_scg003", "*GTE*", "urd_bayro_egt_2018", "urd_detroit_egt_2018", "urd_detroit_egt_2018_LM", "ks_porsche_911_rsr*", "ks_corvette_c7r" ],
       "iracingCarIds": [ 92, 93, 102, 109, 127 ],
       "ams2ClassNames": [ "GTE" ],
+      "pmrClassNames": [ "GTE" ],
+      "maxColdTyreTemp": 55,
+      "maxWarmTyreTemp": 95,
+      "maxHotTyreTemp": 140,
       "brakeType": "Ceramic",
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL",
@@ -186,42 +197,56 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 80**/
-      /**FIA GROUP GT3 & ADAC GT MASTERS 2013-2018, 2020-2021 & ADAC DTM 2021-2025**/
       "carClassEnum": "GT3",
-      "raceroomClassIds": [ 1703, 2922, 3375, 4516, 7278, 7767, 10396, 10786, 10049, 11566, 10917, 12196, 12770, 13136 ],
+      /*
+      PERF-INDEX 334
+      ADAC Esports GT Masters, ADAC Esports GT Masters 2021, ADAC GT Masters 2013, ADAC GT Masters 2014, ADAC GT Masters 2015, ADAC GT Masters 2018, ADAC GT Masters 2020, ADAC GT Masters 2021, DTM 2021, DTM 2023, DTM 2024, DTM 2025, DTM 2026, DTM Esports 2022, GTR 3
+      */
+      "raceroomClassIds": [ 1703, 2922, 3375, 4516, 7278, 7767, 10049, 10396, 10786, 10917, 11566, 12196, 12770, 13136, 13571 ],
       "pCarsClassNames": [ "GT3" ],
+      "pmrClassNames": [ "GT3" ],
       "rf2ClassNames": [ "*GT3*" ],
-      "ams2ClassNames": [ "GT3" ],
+      "lmuClassNames": [ "*GT3" ],
+      "ams2ClassNames": [ "GT3*" ],
       "acClassNames": [ "ks_audi_r8_lms*", "*GT3*" ],
-      "iracingCarIds": [ 43, 55, 59, 72, 73, 94, 132, 133, 137, 144, 156, 169, 173, 176, 184, 185, 188, 194 ],
+      "aceCarNames": [ "BMW M4 GT3 Evo", "Ferrari 296 GT3", "Ford Mustang GT3", "Porsche 911 (992) GT3 Cup", "*GT3*" ],
+      "iracingCarIds": [ 43, 55, 59, 72, 73, 94, 132, 133, 137, 144, 156, 169, 173, 176, 184, 185, 188, 194, 206, 220 ],
+      "maxColdTyreTemp": 55,
+      "maxWarmTyreTemp": 95,
+      "maxHotTyreTemp": 140,
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL",
       "maxSafeOilTemp": 135,
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 110**/
-      /**Porsche Carrera Cup & Porsche Cayman GT4 Clubsport**/
-      /**Without 991.2 cause different Index**/
       "carClassEnum": "CARRERA_CUP",
-      "raceroomClassIds": [ 7982, 8165, 8681, 12015, 12969],
+      /*
+      PERF-INDEX 342
+      Porsche 991.2 GT3 Cup, Porsche 992 GT3 Cup, Porsche Carrera Cup Deutschland 2019, Porsche Carrera Cup Deutschland 2023, Porsche Carrera Cup North America 2024, Porsche Carrera Cup Scandinavia, Porsche Esports Malaysia
+      */
+      "raceroomClassIds": [ 6345, 7982, 8165, 8681, 12015, 12302, 12969 ],
       "ams2ClassNames": [ "Carrera Cup" ],
+      "pmrClassNames": [ "992 Trophy" ],
       "acClassNames": [ "porsche*cup*" ],
       "iracingCarIds": [ 88, 143 ],
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL",
       "allMembersAreRWD": true
     },
-    /**{
+    {
       "carClassEnum": "CAYMAN_CLUBSPORT",
-      "raceroomClassIds": [ 6648 ],
+      /*
+      PERF-INDEX 360
+      Cayman GT4 Trophy by Manthey-Racing, Super Racer
+      */
+      "raceroomClassIds": [ 6648, 7041 ],
       "maxSafeWaterTemp": 100,
       "maxSafeOilTemp": 106,
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL",
       "allMembersAreRWD": true
-    },**/
+    },
     {
       "carClassEnum": "GTC",
       "rf2ClassNames": [ "*GTC*" ],
@@ -230,15 +255,19 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 165**/
-      /**FIA GROUP GT4 & Cayman GT4**/
       "carClassEnum": "GT4",
-      "raceroomClassIds": [ 5825, 6648 ],
+      /*
+      PERF-INDEX 357
+      GTR 4
+      */
+      "raceroomClassIds": [ 5825 ],
       "pCarsClassNames": [ "GT4" ],
+      "pmrClassNames": [ "GT4" ],
       "rf2ClassNames": [ "*GT4*" ],
       "acClassNames": [ "*GT4*", "ks_bmw_m235i_racing", "lotus_evora_gx", "ginetta_g55" ],
-      "ams2ClassNames": [ "GT4" ],
-      "iracingCarIds": [ 119, 122, 135, 150, 157, 189 ],
+      "aceCarNames": [ "*GT4*", "Audi R8 LMS GT4 Evo", "Porsche 718 Cayman GT4 Clubsport" ],
+      "ams2ClassNames": [ "GT4", "Alpine A110"],
+      "iracingCarIds": [ 119, 122, 135, 150, 157, 189, 204 ],
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL",
       "allMembersAreRWD": true,
@@ -270,9 +299,11 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 201**/
-      /**BMW M235i Cup**/
       "carClassEnum": "BMW_235I",
+      /*
+      PERF-INDEX 369
+      BMW M235i Racing Cup
+      */
       "raceroomClassIds": [ 6344 ],
       "acClassNames": [ "ks_bmw_m2_cup" ],
       "timesInHundredths": true,
@@ -284,6 +315,7 @@
     {
       "carClassEnum": "GT500",
       "rf2ClassNames": [ "GT-R GT500 2013" ],
+      "pmrClassNames": [ "GT500 Evo" ],
       "brakeType": "Carbon",
       "maxSafeWaterTemp": 105,
       "maxSafeOilTemp": 140,
@@ -301,8 +333,9 @@
       "allMembersAreRWD": true
     },
     {
-      "carClassEnum": "Kart_1",
+      "carClassEnum": "KART_1",
       "pCarsClassNames": [ "Kart1" ],
+      "ams2ClassNames": [ "Kart*" ],
       "minTyreCircumference": 0.78,
       "maxTyreCircumference": 1.26,
       "spotterVehicleLength": 2.0,
@@ -312,7 +345,7 @@
       "allMembersAreRWD": true
     },
     {
-      "carClassEnum": "Kart_2",
+      "carClassEnum": "KART_2",
       "pCarsClassNames": [ "Kart2" ],
       "minTyreCircumference": 0.78,
       "maxTyreCircumference": 1.26,
@@ -372,15 +405,18 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 25**/
-      /**FIA LMP1**/
       "carClassEnum": "LMP1",
+      "ams2ClassNames": [ "LMP1*" ],
+      /*
+      PERF-INDEX 290
+      P1
+      */
       "raceroomClassIds": [ 1714 ],
       "pCarsClassNames": [ "LMP1" ],
       "rf2ClassNames": [ "LMP1" ],
       "acClassNames": [ "ks_porsche_919_hybrid_2015", "ks_porsche_919_hybrid_2016", "ks_audi_r18_etron_quattro", "ks_toyota_ts040" ],
       "iracingCarIds": [ 98, 100 ],
-      "ams2ClassNames": [ "P1" ],
+      "ams2ClassNames": [ "P1", "P1Gen2" ],
       "brakeType": "Carbon",
       "maxSafeWaterTemp": 105,
       "maxSafeOilTemp": 140,
@@ -388,51 +424,71 @@
       "enabledMessageTypes": "ALL"
     },
     {
-      /**R3E-Index: 35**/
-      /**FIA LMP2**/
-      "carClassEnum": "LMP2",
-      "raceroomClassIds": [ 1923 ],
-      "pCarsClassNames": [ "LMP2" ],
-      "rf2ClassNames": [ "LMP2", "ES_P2" ],
-      "ams2ClassNames": [ "P2", "DPI" ],
-      "acClassNames": [ "Oreca_07*" ],
-      "iracingCarIds": [ 39, 70, 128 ],
-      "brakeType": "Ceramic",
-      "timesInHundredths": true,
-      "enabledMessageTypes": "ALL",
-      "maxSafeOilTemp": 135
-    },
-    {
-      /**R3E-Index: 82**/
-      /**Praga R1**/
-      "carClassEnum": "LMP3",
-      "raceroomClassIds": [11055],
-      "pCarsClassNames": [ "LMP3" ],
-      "rf2ClassNames": [ "LMP3" ],
-      "acClassNames": [ "ks_praga_r1" ],
-      "ams2ClassNames": [ "P3" ],
-      "iracingCarIds": [ 165 ],
-      "brakeType": "Ceramic",
+      "carClassEnum": "LMDH",
+      "ams2ClassNames": [ "LMDh*" ],
+      "pmrClassNames": [ "LMDh" ],
+      "brakeType": "Carbon",
+      "maxSafeWaterTemp": 105,
+      "maxSafeOilTemp": 140,
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL"
     },
     {
+      "carClassEnum": "LMP2",
+      /*
+      PERF-INDEX 312
+      P2
+      */
+      "raceroomClassIds": [ 1923 ],
+      "pCarsClassNames": [ "LMP2" ],
+      "rf2ClassNames": [ "LMP2", "ES_P2" ],
+      "lmuClassNames": [ "LMP2" ],
+      "ams2ClassNames": [ "P2", "DPI", "LMP2_Gen1", "LMP2*" ],
+      "acClassNames": [ "Oreca_07*" ],
+      "iracingCarIds": [ 39, 70, 128 ],
+      "maxColdTyreTemp": 55,
+      "maxWarmTyreTemp": 95,
+      "maxHotTyreTemp": 140,
+      "brakeType": "Ceramic",
+      "timesInHundredths": true,
+      "enabledMessageTypes": "ALL",
+      "maxSafeOilTemp": 135,
+      "allMembersAreRWD": true
+    },
+		{
+			"carClassEnum": "LMP3",
+			"pCarsClassNames": [ "LMP3" ],
+			"rf2ClassNames": [ "LMP3", "ES_P3" ],
+			"lmuClassNames": [ "LMP3" ],
+			"acClassNames": [ "ks_praga_r1" ],
+			"ams2ClassNames": [ "P3" ],
+			"iracingCarIds": [ 165 ],
+			"brakeType": "Ceramic",
+			"timesInHundredths": true,
+			"enabledMessageTypes": "ALL",
+			"allMembersAreRWD": true
+		},
+    {
       "carClassEnum": "LMP900",
       "pCarsClassNames": [ "LMP900" ],
+      "pCarsClassNames": [ "LMP" ],
       "brakeType": "Ceramic",
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL",
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 30**/
-      /**FIA GROUP C**/
       "carClassEnum": "GROUPC",
+      /*
+      PERF-INDEX 293
+      Group C
+      */
       "raceroomClassIds": [ 4121 ],
       "pCarsClassNames": [ "Group C1", "Group C" ],
       "rf2ClassNames": [ "Sauber C11", "Porsche 962C", "Mazda 787B" ],
       "acClassNames": [ "mazda_787b", "ks_mazda_787b", "ks_mercedes_c9", "ks_porsche_962c_*" ],
       "ams2ClassNames": [ "Group C" ],
+      "pmrClassNames": [ "Group C" ],
       "brakeType": "Carbon",
       "timesInHundredths": true,
       "enabledMessageTypes": "TYRE_TEMPS, BRAKE_TEMPS, FUEL, LOCKING_AND_SPINNING",
@@ -446,55 +502,84 @@
     {
       "carClassEnum": "GROUP6",
       "pCarsClassNames": [ "Group 6" ],
+      "pmrClassNames": [ "Sports Car 70" ],
       "timesInHundredths": false,
       "enabledMessageTypes": "FUEL, LOCKING_AND_SPINNING",
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 100**/
-      /**FIA GROUP 5**/
       "carClassEnum": "GROUP5",
+      /*
+      PERF-INDEX 345
+      Group 5
+      */
       "raceroomClassIds": [ 1708 ],
       "pCarsClassNames": [ "Group 5" ],
+      "pmrClassNames": [ "Group 5" ],
       "timesInHundredths": false,
       "enabledMessageTypes": "FUEL, LOCKING_AND_SPINNING",
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 70**/
-      /**IMSA GTO**/
       "carClassEnum": "GTO",
+      /*
+      PERF-INDEX 335
+      GTO Classics
+      */
       "raceroomClassIds": [ 1713 ],
       "pCarsClassNames": [ "GTO" ],
+      "pmrClassNames": [ "GTO" ],
       "ams2ClassNames": [ "GTOpen" ],
       "timesInHundredths": true,
       "enabledMessageTypes": "TYRE_TEMPS, BRAKE_TEMPS, FUEL, LOCKING_AND_SPINNING",
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 199**/
-      /**FIA GROUP 4**/
       "carClassEnum": "GROUP4",
+      /*
+      PERF-INDEX 365
+      Group 4
+      */
       "raceroomClassIds": [ 7304 ],
       "pCarsClassNames": [ "Group 4" ],
+      "pmrClassNames": [ "GT 60" ],
       "timesInHundredths": false,
       "enabledMessageTypes": "FUEL, LOCKING_AND_SPINNING",
       "allMembersAreRWD": true
     },
-    /**{
+    {
       "carClassEnum": "GROUPA",
+      /*
+      PERF-INDEX 376
+      Touring Classics
+      */
       "raceroomClassIds": [ 1712 ],
       "pCarsClassNames": [ "Group A" ],
       "ams2ClassNames": [ "Group A" ],
       "timesInHundredths": true,
       "enabledMessageTypes": "TYRE_TEMPS, BRAKE_TEMPS, FUEL, LOCKING_AND_SPINNING",
       "allMembersAreRWD": true
-    },**/
+    },
     {
-      /**R3E-Index: 155**/
-      /** FIA CLASS 1 Touring Cars - DTM 1992**/
       "carClassEnum": "DTM_92",
+      /*
+      PERF-INDEX 354
+      DTM 1992
+      */
       "raceroomClassIds": [ 3499 ],
+      "timesInHundredths": true,
+      "maxSafeWaterTemp": 107,
+      "maxSafeOilTemp": 118,
+      "enabledMessageTypes": "TYRE_TEMPS, BRAKE_TEMPS, FUEL, LOCKING_AND_SPINNING",
+      "allMembersAreRWD": true
+    },
+    {
+      "carClassEnum": "DTM_95",
+      /*
+      PERF-INDEX 337
+      DTM 1995
+      */
+      "raceroomClassIds": [ 7075 ],
       "timesInHundredths": true,
       "maxSafeWaterTemp": 100,
       "maxSafeOilTemp": 106,
@@ -502,9 +587,23 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 197**/
-      /**BMW M1 PROCAR**/
+      "carClassEnum": "SUPER_TOURING",
+      /*
+      PERF-INDEX 356
+      Super Touring
+      */
+      "raceroomClassIds": [ 1710 ],
+      "timesInHundredths": true,
+      "maxSafeWaterTemp": 100,
+      "maxSafeOilTemp": 106,
+      "enabledMessageTypes": "TYRE_TEMPS, BRAKE_TEMPS, FUEL, LOCKING_AND_SPINNING"
+    },
+    {
       "carClassEnum": "M1_PROCAR",
+      /*
+      PERF-INDEX 359
+      Procar
+      */
       "raceroomClassIds": [ 2378 ],
       "ams2ClassNames": [ "Procar" ],
       "timesInHundredths": false,
@@ -521,9 +620,11 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 10**/
-      /**ACCUS-FIA INDYCAR**/
       "carClassEnum": "INDYCAR",
+      /*
+      PERF-INDEX 262
+      FR US Cup
+      */
       "raceroomClassIds": [ 5383 ],
       "pCarsClassNames": [ "Indycar" ],
       "rf2ClassNames": [ "IndyCar_2014_Chevrolet", "IndyCar_2014_Honda" ],
@@ -560,9 +661,11 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 4**/
-      /**FIA F1 2022*/
       "carClassEnum": "HYBRID_F1_2022",
+      /*
+      PERF-INDEX 231
+      FR X-22 Cup, FRX-22 Esports
+      */
       "raceroomClassIds": [ 10050, 11485 ],
       "ams2ClassNames": [ "F-Ultimate_Gen2" ],
       "brakeType": "Carbon",
@@ -577,21 +680,24 @@
       "preferNameForOrderMessages": true
     },
     {
-      /**R3E-Index: 5**/
-      /**FIA F1 2017**/
       "carClassEnum": "F1",
+      /*
+      PERF-INDEX 215
+      FR X-17 Cup
+      */
       "raceroomClassIds": [ 5824 ],
       "pCarsClassNames": [ "FA", "Formula A" ],
       "rf2ClassNames": [ "Formula ISI 2012", "OW Formula 1 2017 Single Player", "OW Formula 1 2017 League Edition", "F1 2016 Single Player", "F1 2016 League Edition", "Mercedes Amg Petronas FW08", "Mclaren Honda Mcl32", "Toro-rosso STR12", "Ferrari SF70H", "Renault R.S 17", "Haas VF-17", "Force India VJM10", "Redbull Racing RB13", "Williams Racing FW40", "Sauber F1 c34 Hybrid", "F1RFT 2013" ],
       "acClassNames": [ "ks_ferrari_f138", "ferrari_f2002", "ks_ferrari_sf15t" ],
+      "aceCarNames": [ "Ferrari F2004", "Ferrari SF-25" ],
       "ams2ClassNames": [ "F-Ultimate" ],
       "iracingCarIds": [ 145, 71, 161 ],
       "brakeType": "Carbon",
       "maxSafeWaterTemp": 105,
       "maxSafeOilTemp": 140,
       "maxColdTyreTemp": 95,
-            "maxWarmTyreTemp": 125,
-            "maxHotTyreTemp": 135,
+      "maxWarmTyreTemp": 125,
+      "maxHotTyreTemp": 135,
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL",
       "isDRSCapable": true,
@@ -601,9 +707,11 @@
       "preferNameForOrderMessages": true
     },
     {
-      /**R3E-Index: 20**/
-      /**FIA F2**/
       "carClassEnum": "F2",
+      /*
+      PERF-INDEX 274
+      FR2 Cup
+      */
       "raceroomClassIds": [ 4597 ],
       "pCarsClassNames": [ "FB" ],
       "rf2ClassNames": [ "Formula2 2012" ],
@@ -627,9 +735,11 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 60**/
-      /**FIA F3**/
       "carClassEnum": "F3",
+      /*
+      PERF-INDEX 316
+      FR3 Cup
+      */
       "raceroomClassIds": [ 5652 ],
       "pCarsClassNames": [ "FC", "Formula C" ],
       "acClassNames": [ "dallara_f312" ],
@@ -640,9 +750,11 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 125**/
-      /**FIA F4**/
       "carClassEnum": "F4",
+      /*
+      PERF-INDEX 338
+      Tatuus F4 Cup
+      */
       "raceroomClassIds": [ 4867 ],
       "pCarsClassNames": [ "F4" ],
       "timesInHundredths": true,
@@ -652,9 +764,11 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 193**/
-      /**FRJ Cup**/
       "carClassEnum": "FF",
+      /*
+      PERF-INDEX 378
+      FRJ Cup
+      */
       "raceroomClassIds": [ 253 ],
       "pCarsClassNames": [ "F5", "FF" ],
       "ams2ClassNames": [ "F-Trainer", "F-Trainer_A" ],
@@ -793,9 +907,11 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 175**/
-      /**German Nationals**/
       "carClassEnum": "TRANS_AM",
+      /*
+      PERF-INDEX 329
+      German Nationals
+      */
       "raceroomClassIds": [ 1706 ],
       "pCarsClassNames": [ "Trans-Am" ],
       "timesInHundredths": true,
@@ -815,9 +931,13 @@
       "DRSRange": 2.0,
       "allMembersAreRWD": true
     },
-    /**{
+    {
       "carClassEnum": "DTM_2013",
-      "raceroomClassIds": [ 1921 ],
+      /*
+      PERF-INDEX 315
+      DTM 2013, DTM 2014, DTM 2015, DTM 2016, Mercedes-AMG Motorsport
+      */
+      "raceroomClassIds": [ 1921, 3086, 4260, 5262, 5634 ],
       "brakeType": "Carbon",
       "maxSafeWaterTemp": 100,
       "maxSafeOilTemp": 106,
@@ -827,6 +947,10 @@
     },
     {
       "carClassEnum": "DTM_2014",
+      /*
+      PERF-INDEX 315
+      DTM 2014
+      */
       "raceroomClassIds": [ 3086 ],
       "brakeType": "Carbon",
       "maxSafeWaterTemp": 100,
@@ -837,20 +961,11 @@
     },
     {
       "carClassEnum": "DTM_2015",
+      /*
+      PERF-INDEX 315
+      DTM 2015
+      */
       "raceroomClassIds": [ 4260 ],
-      "brakeType": "Carbon",
-      "maxSafeWaterTemp": 100,
-      "maxSafeOilTemp": 106,
-      "timesInHundredths": true,
-      "enabledMessageTypes": "ALL",
-      "allMembersAreRWD": true
-    },**/
-    {
-      /**R3E-Index: 40**/
-      /**ADAC DTM 2013-2016**/
-      /**4260=2015; 3086=2014; 1921=2013**/ 
-      "carClassEnum": "DTM_2016",
-      "raceroomClassIds": [ 5262, 4260, 3086, 1921 ],
       "brakeType": "Carbon",
       "maxSafeWaterTemp": 100,
       "maxSafeOilTemp": 106,
@@ -859,9 +974,25 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index 32**/
-      /**ADAC DTM 2020**/
+      "carClassEnum": "DTM_2016",
+      /*
+      PERF-INDEX 315
+      DTM 2016
+      */
+      "raceroomClassIds": [ 5262 ],
+      "brakeType": "Carbon",
+      "maxSafeWaterTemp": 100,
+      "maxSafeOilTemp": 106,
+      "timesInHundredths": true,
+      "enabledMessageTypes": "ALL",
+      "allMembersAreRWD": true
+    },
+    {
       "carClassEnum": "DTM_2020",
+      /*
+      PERF-INDEX 297
+      DTM 2020, DTM 2020 Esport
+      */
       "raceroomClassIds": [ 9101, 9205 ],
       "brakeType": "Carbon",
       "maxSafeWaterTemp": 100,
@@ -872,6 +1003,11 @@
     },
     {
       "carClassEnum": "CLIO_CUP",
+      /*
+      PERF-INDEX 384
+      Renault Clio Cup
+      */
+      "raceroomClassIds": [ 14240 ],
       "pCarsClassNames": [ "TC1", "Clio Cup" ],
       "iracingCarIds": [ 162 ],
       "timesInHundredths": true,
@@ -887,36 +1023,36 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 120**/
-      /**FIA WTCC 2014-2017**/
-      /**added 3905=2014 cause Index changed**/
       "carClassEnum": "TC1",
-      "raceroomClassIds": [ 4517, 6036, 6309, 3905 ],
+      /*
+      PERF-INDEX 347
+      RaceRoom Esports, WTCC 2014, WTCC 2015, WTCC 2016, WTCC 2017
+      */
+      "raceroomClassIds": [ 3905, 4517, 6036, 6172, 6309 ],
       "rf2ClassNames": [ "Lada Vesta", "Honda Civic WTCC-TC1", "Chevrolet Cruze TC1", "Citroen C-Elysee", "Volvo S60 TC1" ],
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL",
       "allMembersAreFWD": true
-      /** needs Data maybe? is this correct?
-            "timesInHundredths": true,
-            "maxSafeWaterTemp": 100,
-            "maxSafeOilTemp": 106,
-            "enabledMessageTypes": "ALL",
-            "allMembersAreFWD": true
-      **/
     },
-    /**{
+    {
       "carClassEnum": "TC1_2014",
+      /*
+      PERF-INDEX 347
+      WTCC 2014
+      */
       "raceroomClassIds": [ 3905 ],
       "timesInHundredths": true,
       "maxSafeWaterTemp": 100,
       "maxSafeOilTemp": 106,
       "enabledMessageTypes": "ALL",
       "allMembersAreFWD": true
-    },**/
+    },
     {
-      /**R3E-Index: 145**/
-      /**FIA WTCC 2013**/
       "carClassEnum": "TC2",
+      /*
+      PERF-INDEX 364
+      WTCC 2013
+      */
       "raceroomClassIds": [ 1922 ],
       "pCarsClassNames": [ "TC2", "Touring Car" ],
       "rf1ClassNames": [ "Marcas" ],
@@ -925,20 +1061,24 @@
       "enabledMessageTypes": "TYRE_TEMPS, BRAKE_TEMPS, FUEL, LOCKING_AND_SPINNING"
     },
     {
-      /**R3E-Index: 160**/
-      /**TCC & WTCR 2018-2022 & eSports WTCR**/
       "carClassEnum": "TCR",
-      "raceroomClassIds": [ 7009, 7844, 8660, 9233, 10344, 11317, 8656 ],
+      /*
+      PERF-INDEX 361
+      eSports WTCR, Esports WTCR Prologue, Touring Cars Cup, WTCR 2018, WTCR 2019, WTCR 2020, WTCR 2021, WTCR 2022
+      */
+      "raceroomClassIds": [ 6783, 7009, 7844, 8656, 8660, 9233, 10344, 11317 ],
       "rf2ClassNames": [ "TCR SEAT", "Honda Civic TCR", "Opel Astra OPC", "TT Cup 2015", "TCR VW", "Ford Focus ST" ],
-      "iracingCarIds": [ 112, 146, 147, 153 ],
+      "iracingCarIds": [ 112, 146, 147, 153, 210 ],
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL",
       "allMembersAreFWD": true
     },
     {
-      /**R3E-Index: 189**/
-      /**AUDI TT Cup 2015-2016**/
       "carClassEnum": "AUDI_TT_CUP",
+      /*
+      PERF-INDEX 363
+      Audi Sport TT Cup 2015, Audi Sport TT Cup 2016
+      */
       "raceroomClassIds": [ 4680, 5726 ],
       "maxSafeWaterTemp": 100,
       "maxSafeOilTemp": 106,
@@ -947,9 +1087,11 @@
       "allMembersAreFWD": true
     },
     {
-      /**R3E-Index: 140**/
-      /** AUDI TT RS CUP VLN**/
       "carClassEnum": "AUDI_TT_VLN",
+      /*
+      PERF-INDEX 340
+      Audi TT RS cup
+      */
       "raceroomClassIds": [ 5234 ],
       "maxSafeWaterTemp": 100,
       "maxSafeOilTemp": 106,
@@ -1056,19 +1198,23 @@
       "enabledMessageTypes": "TYRE_TEMPS, FUEL, LOCKING_AND_SPINNING"
     },
     {
-      /**R3E-Index: 55**/
-      /**Hill Climb Icons**/
       "carClassEnum": "HILL_CLIMB_ICONS",
+      /*
+      PERF-INDEX 307
+      Hillclimb Icons
+      */
       "raceroomClassIds": [ 1685 ],
       "brakeType": "Ceramic",
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL"
     },
     {
-      /**R3E-Index: 215**/
-      /**NSU TTS Cup & Shopping Cart**/
       "carClassEnum": "NSU_TT",
-      "raceroomClassIds": [ 4813, 8680 ],
+      /*
+      PERF-INDEX N/A
+      Keine Klasse in aktueller R3E-Referenz (bisherige IDs: 4813)
+      */
+      "raceroomClassIds": [],
       "maxSafeWaterTemp": 100,
       "maxSafeOilTemp": 106,
       "minTyreCircumference": 1.25,
@@ -1078,10 +1224,12 @@
       "allMembersAreFWD": true
     },
     {
-      /**R3E-Index: 130**/
-      /**KTM RR Cup & RaceRoom eSports Cup**/
       "carClassEnum": "KTM_RR",
-      "raceroomClassIds": [ 5385, 6172],
+      /*
+      PERF-INDEX 349
+      KTM X-Bow RR Cup
+      */
+      "raceroomClassIds": [ 5385 ],
       "acClassNames": [ "ktm_xbow_r" ],
       "maxSafeWaterTemp": 102,
       "maxSafeOilTemp": 115,
@@ -1091,6 +1239,11 @@
     },
     {
       "carClassEnum": "HYPER_CAR",
+      /*
+      PERF-INDEX 294
+      Hypercars
+      */
+      "raceroomClassIds": [ 13129 ],
       "acClassNames": [
         "ks_porsche_918_spyder",
         "pagani_huayra",
@@ -1103,17 +1256,31 @@
         "koenigsegg_one_t",
         "ferrari_laferrari"
       ],
+      "lmuClassNames": [ "HYPER_CAR" ],
+      "maxColdTyreTemp": 55,
+      "maxWarmTyreTemp": 95,
+      "maxHotTyreTemp": 140,
       "brakeType": "Carbon",
       "timesInHundredths": true,
-      "enabledMessageTypes": "TYRE_TEMPS, FUEL, LOCKING_AND_SPINNING"
+      "maxSafeOilTemp": 135,
+      "enabledMessageTypes": "ALL"
     },
     {
-      /**R3E-Index: 90**/
-      /**ZONDA R CUP**/
-      "carClassEnum": "HYPER_CAR_RACE",
-      "raceroomClassIds": [7110],
-      "acClassNames": [ "ferrari_599xxevo", "pagani_zonda_r", "ks_ferrari_fxx_k", "ks_acc_488_challenge" ],
+      "carClassEnum": "DPI",
+      /*
+      PERF-INDEX 295
+      Mazda Dpi
+      */
+      "raceroomClassIds": [ 12003 ],
       "brakeType": "Carbon",
+      "timesInHundredths": true,
+      "enabledMessageTypes": "ALL"
+    },
+    {
+      "carClassEnum": "HYPER_CAR_RACE",
+      "acClassNames": [ "ferrari_599xxevo", "pagani_zonda_r", "ks_ferrari_fxx_k", "ks_acc_488_challenge" ],
+      "lmuClassNames": [ "Hyper" ],
+      "brakeType": "Ceramic",
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL"
     },
@@ -1128,7 +1295,7 @@
     },
     {
       "carClassEnum": "STOCK_V8",
-                        "iracingCarIds": [ 36, 186, 187 ],
+      "iracingCarIds": [ 36, 186, 187 ],
       "rf1ClassNames": [ "SupV8" ],
       "ams2ClassNames": [ "StockCarV8" ],
       "maxSafeWaterTemp": 120,
@@ -1156,6 +1323,15 @@
       "allMembersAreRWD": true
     },
     {
+      "carClassEnum": "STOCK_V8_2023",
+      "ams2ClassNames": [ "StockCarV8_2023", "StockCarV8_2024" ],
+      "maxSafeWaterTemp": 120,
+      "maxSafeOilTemp": 125,
+      "timesInHundredths": true,
+      "enabledMessageTypes": "ALL",
+      "allMembersAreRWD": true
+    },
+    {
       "carClassEnum": "NASCAR_2016",
       "rf2ClassNames": [ "2016 Ford Fusion", "2016 Chevrolet SS", "2016 Toyota Camry" ],
       "pCarsClassNames": [ "Modern Stockcar" ],
@@ -1169,6 +1345,13 @@
     {
       "carClassEnum": "NASCAR_NEXT_GEN",
       "iracingCarIds": [ 139, 140, 141 ],
+      "timesInHundredths": true,
+      "useAmericanTerms": true,
+      "allMembersAreRWD": true
+    },
+    {
+      "carClassEnum": "NASCAR_GEN4",
+      "iracingCarIds": [ 167, 201, 202 ],
       "timesInHundredths": true,
       "useAmericanTerms": true,
       "allMembersAreRWD": true
@@ -1189,7 +1372,7 @@
     },
     {
       "carClassEnum": "NASCAR_TRUCK",
-      "iracingCarIds": [ 111, 123, 155 ],
+      "iracingCarIds": [ 111, 123, 155, 211 ],
       "timesInHundredths": true,
       "useAmericanTerms": true,
       "allMembersAreRWD": true
@@ -1203,7 +1386,7 @@
     },
     {
       "carClassEnum": "ARCA",
-      "iracingCarIds": [ 24 ],
+      "iracingCarIds": [ 24, 198, 199, 200 ],
       "timesInHundredths": true,
       "useAmericanTerms": true,
       "allMembersAreRWD": true
@@ -1221,15 +1404,18 @@
     {
       "carClassEnum": "RADICAL_SR3",
       "rf2ClassNames": [ "Radical SR3 RSX" ],
+      "ams2ClassNames": [ "*SR3*" ],
       "brakeType": "Ceramic",
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL",
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 150**/
-      /**Aquila CR1 Cup**/
       "carClassEnum": "TRACKDAY_A",
+      /*
+      PERF-INDEX 348
+      Aquila CR1 Cup
+      */
       "raceroomClassIds": [ 255 ],
       "pCarsClassNames": [ "Track Day A" ],
       "brakeType": "Ceramic",
@@ -1243,9 +1429,11 @@
       "enabledMessageTypes": "ALL"
     },
     {
-      /**R3E-Index: 170**/
-      /**RaceRoom Silhouette**/
       "carClassEnum": "R3E_SILHOUETTE",
+      /*
+      PERF-INDEX 346
+      Silhouette Series
+      */
       "raceroomClassIds": [ 1717 ],
       "timesInHundredths": true,
       "maxSafeWaterTemp": 100,
@@ -1287,11 +1475,13 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 15**/
-      /**FIA F1 1990s**/
       "carClassEnum": "F1_90S",
       "rf2ClassNames": [ "F1_1996_SL1DE" ],
-      "ams2ClassNames": [ "F-Classic_Gen3", "F-Classic_Gen3_LD", "F-Classic_Gen4", "F-Classic_Gen4_LD" ],
+      "ams2ClassNames": [ "F-Classic_Gen3*", "F-Classic_Gen4*" ],
+      /*
+      PERF-INDEX 257
+      FR X-90 Cup
+      */
       "raceroomClassIds": [ 7214 ],
       "brakeType": "Carbon",
       "maxSafeWaterTemp": 105,
@@ -1309,7 +1499,7 @@
     },
     {
       "carClassEnum": "F1_80S_TURBO",
-      "ams2ClassNames": [ "F-Classic_Gen1", "F-Classic_Gen1_LD" ],
+      "ams2ClassNames": [ "F-Classic_Gen1*" ],
       "maxSafeWaterTemp": 105,
       "maxSafeOilTemp": 140,
       "timesInHundredths": true,
@@ -1318,7 +1508,7 @@
     },
     {
       "carClassEnum": "F1_80S_NA",
-      "ams2ClassNames": [ "F-Classic_Gen2", "F-Classic_Gen2_LD" ],
+      "ams2ClassNames": [ "F-Classic_Gen2*" ],
       "maxSafeWaterTemp": 105,
       "maxSafeOilTemp": 140,
       "timesInHundredths": true,
@@ -1358,11 +1548,13 @@
       "enabledMessageTypes": "ALL"
     },
     {
-      /**R3E-Index: 205**/
-      /**Touring Classics & Porsche 964 Cup**/
-      /**added Touring Classics cause same PerformanceIndex!!! Therefore Name false**/
       "carClassEnum": "PORSCHE_964_CUP",
-      "raceroomClassIds": [ 7287, 1712 ],
+      "pmrClassNames": [ "964 Trophy" ],
+      /*
+      PERF-INDEX 379
+      Porsche 964 Cup
+      */
+      "raceroomClassIds": [ 7287 ],
       "maxSafeWaterTemp": 100,
       "maxSafeOilTemp": 106,
       "enabledMessageTypes": "ALL",
@@ -1396,10 +1588,11 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 85**/
-      /**FIA GROUP GT2 2020s**/
-      /**Name of the carClassEnum incorrect to RealLife, cause new Cars added not only Porsche anymore**/
       "carClassEnum": "PORSCHE_GT2RS",
+      /*
+      PERF-INDEX 339
+      GT2
+      */
       "raceroomClassIds": [ 8248 ],
       "timesInHundredths": true,
       "maxSafeWaterTemp": 100,
@@ -1436,6 +1629,7 @@
     {
       "carClassEnum": "GT",
       "gtr2ClassNames": [ "GT" ],
+      "pmrClassNames": [ "GT" ],
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL",
       "maxSafeOilTemp": 135,
@@ -1444,6 +1638,7 @@
     {
       "carClassEnum": "NGT",
       "gtr2ClassNames": [ "NGT" ],
+      "pmrClassNames": [ "N-GT" ],
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL",
       "maxSafeOilTemp": 135,
@@ -1484,6 +1679,7 @@
     {
       "carClassEnum": "CATERHAM_ACADEMY",
       "ams2ClassNames": [ "Cat_Academy" ],
+    "aceCarNames": [ "Caterham Academy" ],
       "allMembersAreRWD": true
     },
     {
@@ -1502,10 +1698,12 @@
       "allMembersAreRWD": true
     },
     {
-      /**R3E-Index: 217**/
-      /**RaceRoom Truck**/
       "carClassEnum": "TRUCK",
       "ams2ClassNames": [ "CopaTruck" ],
+      /*
+      PERF-INDEX 407
+      Truck Racing
+      */
       "raceroomClassIds": [ 9989 ],
       "spotterVehicleWidth": 2.5,
       "spotterVehicleLength": 6.5,
@@ -1568,17 +1766,22 @@
       "defaultTyreType": "Road"
     },
     {
-      /**R3E-Index: 212**/
-      /**FIA GROUP 2**/
       "carClassEnum": "GROUP2",
+      /*
+      PERF-INDEX 408
+      Group 2
+      */
       "raceroomClassIds": [ 8483 ],
       "defaultTyreType": "Bias_Ply",
       "allMembersAreFWD": true
     },
     {
-      /**R3E-Index: 158**/
       "carClassEnum": "E_TCR",
-      "raceroomClassIds": [ 8682, 10266 ],
+      /*
+      PERF-INDEX 355
+      CUPRA Leon e-Racer
+      */
+      "raceroomClassIds": [ 8682 ],
       "isBatteryPowered": true
     },
     {
@@ -1588,7 +1791,7 @@
     },
     {
       "carClassEnum": "GTP",
-      "iracingCarIds": [ 159, 168, 170, 174, 196 ],
+      "iracingCarIds": [ 159, 168, 170, 174, 196, 212 ],
       "brakeType": "Ceramic",
       "allMembersAreRWD": true
     },
@@ -1601,11 +1804,6 @@
       "carClassEnum": "FR500",
       "iracingCarIds": [ 30 ],
       "allMembersAreRWD": true
-    },
-    {
-      "carClassEnum": "HYPER",
-      "brakeType": "Ceramic",
-      "isBatteryPowered": false
     },
     {
       "carClassEnum": "INDYCAR_PRO_2000",
@@ -1624,154 +1822,371 @@
       "enabledMessageTypes": "ALL"
     },
     {
-      /** RaceRoom-PI:     2**/
-      "carClassEnum": "ID. R",
-      "raceroomClassIds": [7765],
+      "carClassEnum": "BMW_DRIFT_CLASS",
+      /*
+      PERF-INDEX 362
+      Drift
+      */
+      "raceroomClassIds": [ 1711 ],
+      "defaultTyreType": "Medium",
+      "brakeType": "Carbon",
+      "allMembersAreRWD": true
+    },
+		{
+      "carClassEnum": "DTM_2003",
+			/*
+			PERF-INDEX 327
+			DTM 2002, DTM 2003
+			*/
+			"raceroomClassIds": [ 7167, 13264 ],
+			"defaultTyreType": "Soft",
+			"brakeType": "Carbon",
+			"maxSafeWaterTemp": 100,
+			"maxSafeOilTemp": 106,
+			"enabledMessageTypes": "TYRE_TEMPS, BRAKE_TEMPS, FUEL, LOCKING_AND_SPINNING"
+		},
+    {
+      "carClassEnum": "DTM_2005",
+      /*
+      PERF-INDEX 333
+      C-Klasse DTM 2005, Mercedes-AMG Motorsport 30 Years of DTM
+      */
+      "raceroomClassIds": [ 6794, 7168 ],
+      "defaultTyreType": "Soft",
+      "brakeType": "Carbon"
+    },
+    {
+      "carClassEnum": "VOLKSWAGEN_ID_R",
+      /*
+      PERF-INDEX 288
+      Volkswagen ID. R
+      */
+      "raceroomClassIds": [ 7765 ],
+      "defaultTyreType": "Medium",
+      "brakeType": "Carbon"
+    },
+    {
+      "carClassEnum": "VINTAGE_GT500",
+     "pmrClassNames": [ "GT500" ],
+      "defaultTyreType": "Medium",
+      "allMembersAreRWD": true
+    },
+    {
+      "carClassEnum": "MX5_TROPHY",
+     "pmrClassNames": [ "MX5 Trophy" ],
+      "defaultTyreType": "Soft",
+      "allMembersAreRWD": true
+    },
+    {
+      "carClassEnum": "SPORTS_CAR_67",
+     "pmrClassNames": [ "Sports Car 67" ],
+      "defaultTyreType": "Medium",
+      "allMembersAreRWD": true
+    },
+    {
+      "carClassEnum": "MERCEDES_AMG_MOTORSPORT",
+      /*
+      PERF-INDEX 315
+      Mercedes-AMG Motorsport
+      */
+      "raceroomClassIds": [ 5634 ]
+    },
+    {
+      "carClassEnum": "RACEROOM_ESPORTS",
+      /*
+      PERF-INDEX 347
+      RaceRoom Esports
+      */
+      "raceroomClassIds": [ 6172 ]
+    },
+    {
+      "carClassEnum": "ESPORTS_WTCR_PROLOGUE",
+      /*
+      PERF-INDEX 361
+      Esports WTCR Prologue
+      */
+      "raceroomClassIds": [ 6783 ]
+    },
+    {
+      "carClassEnum": "MERCEDES_AMG_MOTORSPORT_30_YEARS_OF_DTM",
+      /*
+      PERF-INDEX 333
+      Mercedes-AMG Motorsport 30 Years of DTM
+      */
+      "raceroomClassIds": [ 6794 ]
+    },
+    {
+      "carClassEnum": "SUPER_RACER",
+      /*
+      PERF-INDEX 360
+      Super Racer
+      */
+      "raceroomClassIds": [ 7041 ]
+    },
+    {
+      "carClassEnum": "ZONDA_R_CUP",
+      /*
+      PERF-INDEX 322
+      Zonda R Cup
+      */
+      "raceroomClassIds": [ 7110 ]
+    },
+    {
+      "carClassEnum": "ESPORTS_WTCR",
+      /*
+      PERF-INDEX 361
+      eSports WTCR
+      */
+      "raceroomClassIds": [ 8656 ]
+    },
+    {
+      "carClassEnum": "SHOPPING_CART",
+      /*
+      PERF-INDEX 353
+      Shopping Cart
+      */
+      "raceroomClassIds": [ 8680 ]
+    },
+    {
+      "carClassEnum": "FORD_MUSTANG_MACH_E",
+      /*
+      PERF-INDEX 328
+      Ford Mustang Mach E
+      */
+      "raceroomClassIds": [ 10266 ]
+    },
+    {
+      "carClassEnum": "SAFETY_CARS",
+      /*
+      PERF-INDEX 0
+      Safety Cars
+      */
+      "raceroomClassIds": [ 10743 ]
+    },
+    {
+      "carClassEnum": "CROSSLE_90F",
+      /*
+      PERF-INDEX 411
+      Crosslé 90F
+      */
+      "raceroomClassIds": [ 10899 ]
+    },
+    {
+      "carClassEnum": "BMW_M2_CUP",
+      /*
+      PERF-INDEX 358
+      BMW M2 Cup
+      */
+      "raceroomClassIds": [ 10909 ]
+    },
+    {
+      "carClassEnum": "MAZDA_MX_5_CUP",
+      /*
+      PERF-INDEX 383
+      Mazda MX-5 Cup
+      */
+      "raceroomClassIds": [ 10977 ]
+    },
+    {
+      "carClassEnum": "PRAGA_R1",
+      /*
+      PERF-INDEX 321
+      Praga R1
+      */
+      "raceroomClassIds": [ 11055 ]
+    },
+    {
+      "carClassEnum": "FRX_22_ESPORTS",
+      /*
+      PERF-INDEX 231
+      FRX-22 Esports
+      */
+      "raceroomClassIds": [ 11485 ]
+    },
+    {
+      "carClassEnum": "PORSCHE_944_TURBO_CUP",
+      /*
+      PERF-INDEX 385
+      Porsche 944 Turbo Cup
+      */
+      "raceroomClassIds": [ 11564 ]
+    },
+    {
+      "carClassEnum": "CROSSLE_9S",
+      /*
+      PERF-INDEX 386
+      Crosslé 9S
+      */
+      "raceroomClassIds": [ 11844 ]
+    },
+    {
+      "carClassEnum": "KTM_GTX",
+      /*
+      PERF-INDEX 330
+      KTM GTX
+      */
+      "raceroomClassIds": [ 11990 ]
+    },
+    {
+      "carClassEnum": "DTM_2002",
+      /*
+      PERF-INDEX 327
+      DTM 2002
+      */
+      "raceroomClassIds": [ 13264 ]
+    },
+    {
+      "carClassEnum": "NXT_GEN_CUP",
+      /*
+      PERF-INDEX 410
+      NXT Gen Cup
+      */
+      "raceroomClassIds": [ 13358 ]
+    },
+    {
+      "carClassEnum": "ALPINE_A110_CUP",
+      /*
+      PERF-INDEX 366
+      Alpine A110 Cup
+      */
+      "raceroomClassIds": [ 13397 ]
+    },
+    {
+      "carClassEnum": "DTM_2026",
+      /*
+      PERF-INDEX 334
+      DTM 2026
+      */
+      "raceroomClassIds": [ 13571 ]
+    },
+    {
+      "carClassEnum": "GTR",
+      "ams2ClassNames": [ "GTR*" ],
+      "pCarsClassNames": [ "GTR" ],
+      "rf2ClassNames": [ "*GTR*" ],
+      "acClassNames": [ "*GTR*" ],
+      "aceCarNames": [ "*GTR*" ],
+      "brakeType": "Ceramic",
       "timesInHundredths": true,
       "enabledMessageTypes": "ALL",
-      "isBatteryPowered": true
-      /**needs Data**/
+      "allMembersAreRWD": true
     },
     {
-        /** RaceRoom-PI:     28**/
-        "carClassEnum": "DPi",
-        "raceroomClassIds":[12003],
-        "timesInHundredths": true,
-        "enabledMessageTypes": "ALL"
-        /**needs Data**/
-    },
-	{
-        /** RaceRoom-PI:     29**/
-        "carClassEnum": "Hypercars",
-        "raceroomClassIds":[12003],
-        "timesInHundredths": true,
-        "enabledMessageTypes": "ALL"
-        /**needs Data**/
+      "carClassEnum": "HISTORIC_GT_TOURING",
+      "ams2ClassNames": [ "Historic GT*" ],
+      "allMembersAreRWD": true
     },
     {
-        /** RaceRoom-PI:     45**/
-        "carClassEnum": "ADAC DTM 2005 & 30 Years of DTM",
-        "raceroomClassIds":[7168],
-        "brakeType": "Carbon",
-        "maxSafeWaterTemp": 100,
-        "maxSafeOilTemp": 106,
-        "timesInHundredths": true,
-        "enabledMessageTypes": "ALL",
-        "allMembersAreRWD": true
-        /** needs Data**/
+      "carClassEnum": "HISTORIC_OPENWHEEL",
+      "ams2ClassNames": [ "Historic Openwheel*" ],
+      "allMembersAreRWD": true
     },
     {
-            
-        /** RaceRoom-PI:     50**/
-        "carClassEnum": "ADAC DTM 2003",
-        "raceroomClassIds":[7167],
-        "brakeType": "Carbon",
-        "maxSafeWaterTemp": 100,
-        "maxSafeOilTemp": 106,
-        "timesInHundredths": true,
-        "enabledMessageTypes": "ALL",
-        "allMembersAreRWD": true
-        /** needs Data**/
-    },
-	{
-            
-        /** RaceRoom-PI:     51**/
-        "carClassEnum": "ADAC DTM 2002",
-        "raceroomClassIds":[13264],
-        "brakeType": "Carbon",
-        "maxSafeWaterTemp": 100,
-        "maxSafeOilTemp": 106,
-        "timesInHundredths": true,
-        "enabledMessageTypes": "ALL",
-        "allMembersAreRWD": true
-        /** needs Data**/
+      "carClassEnum": "HISTORIC_PROTOTYPE",
+      "ams2ClassNames": [ "Historic Prototype*" ],
+      "allMembersAreRWD": true
     },
     {
-        /** RaceRoom-PI:     73**/
-        "carClassEnum": "KTM GTX",
-        "raceroomClassIds":[11990],
-        "timesInHundredths": true,
-        "enabledMessageTypes": "ALL"
-        /** needs Data**/
-    },
-	{
-        /** RaceRoom-PI:     95**/
-        "carClassEnum": "KTM GTX",
-        "raceroomClassIds":[7075],
-        "timesInHundredths": true,
-        "enabledMessageTypes": "ALL"
-        /** needs Data**/
+      "carClassEnum": "ICONIC",
+      "ams2ClassNames": [ "Iconic*" ]
     },
     {
-        /** RaceRoom-PI:    104**/
-        "carClassEnum": "Porsche 992 GT3 Cup",
-        "raceroomClassIds":[12302],
-        "timesInHundredths": true,
-        "enabledMessageTypes": "ALL",
-        "allMembersAreRWD":true
-        /** needs Data**/
+      "carClassEnum": "LMP4",
+      "pCarsClassNames": [ "*LMP4*" ],
+      "rf2ClassNames": [ "*LMP4*" ],
+      "acClassNames": [ "*LMP4*" ],
+      "ams2ClassNames": [ "*LMP4*" ],
+      "timesInHundredths": true,
+      "enabledMessageTypes": "ALL",
+      "allMembersAreRWD": true
     },
     {
-        /** RaceRoom-PI:    105**/
-        "carClassEnum": "Porsche 991.2 GT3 Cup",
-        "raceroomClassIds":[6345],
-        "timesInHundredths": true,
-        "enabledMessageTypes": "ALL",
-        "allMembersAreRWD":true
-        /** needs Data**/
+      "carClassEnum": "P1",
+      "ams2ClassNames": [ "P1*" ],
+      "timesInHundredths": true,
+      "enabledMessageTypes": "ALL",
+      "allMembersAreRWD": true
     },
     {
-        /** RaceRoom-PI:     186**/
-        "carClassEnum": "BMW M2 CUP",
-        "raceroomClassIds":[10909],
-        "timesInHundredths": true,
-        "enabledMessageTypes": "ALL",
-        "allMembersAreRWD":true
-        /** needs Data**/
+      "carClassEnum": "P2",
+      "ams2ClassNames": [ "P2*" ],
+      "timesInHundredths": true,
+      "enabledMessageTypes": "ALL",
+      "allMembersAreRWD": true
     },
     {
-        /** RaceRoom-PI:     195**/
-        "carClassEnum": "Crossle 9S",
-        "raceroomClassIds":[11844],
-        "timesInHundredths": true,
-        "enabledMessageTypes": "ALL",
-        "allMembersAreRWD":true
-        /** needs Data**/
+      "carClassEnum": "P3",
+      "ams2ClassNames": [ "P3*" ],
+      "timesInHundredths": true,
+      "enabledMessageTypes": "ALL",
+      "allMembersAreRWD": true
     },
     {
-        /** RaceRoom-PI:     203**/
-        "carClassEnum": "Mazda MX-5 Cup",
-        "raceroomClassIds":[10977],
-        "timesInHundredths": true,
-        "enabledMessageTypes": "ALL",
-        "allMembersAreRWD":true
-        /** needs Data**/
+      "carClassEnum": "P4",
+      "ams2ClassNames": [ "P4*" ],
+      "timesInHundredths": true,
+      "enabledMessageTypes": "ALL",
+      "allMembersAreRWD": true
     },
     {
-        /** RaceRoom-PI:     207**/
-        "carClassEnum": "Crossle 90F",
-        "raceroomClassIds":[10899],
-        "timesInHundredths": true,
-        "enabledMessageTypes": "ALL",
-        "allMembersAreRWD":true
-        /** needs Data**/
+      "carClassEnum": "SILHOUETTE_GT",
+      "ams2ClassNames": [ "Silhouette*" ],
+      "timesInHundredths": true,
+      "enabledMessageTypes": "ALL",
+      "allMembersAreRWD": true
     },
     {
-        /** RaceRoom-PI:     209**/
-        "carClassEnum": "Porsche 944 Turbo Cup",
-        "raceroomClassIds":[11564],
-        "timesInHundredths": true,
-        "enabledMessageTypes": "ALL",
-        "allMembersAreRWD":true
-        /** needs Data**/
+      "carClassEnum": "TOURING",
+      "ams2ClassNames": [ "Touring*" ],
+      "allMembersAreRWD": true
     },
-	{
-		/** RaceRoom-PI:	210**/
-		"carClassEnum": "Drift Cars",
-		"raceroomClassIds":[1711],
-		"timesInHundredths": true,
-		"allMembersAreRWD": true
-		/**needs Data**/
-	},
-  ]
+    {
+      "carClassEnum": "WRX",
+      "ams2ClassNames": [ "*WRX*" ],
+      "allMembersAreRWD": false
+    }
+  ],
+	"SimilarPerformanceClasses": [
+		[ "CLIO_CUP", "SPEC_MIATA", "TOYOTA_GR86" ],
+		/*
+		PERF-INDEX 231
+		FR X-22 Cup, FRX-22 Esports
+		*/
+		[ "HYBRID_F1_2022", "FRX_22_ESPORTS" ],
+		/*
+		PERF-INDEX 315
+		DTM 2013, DTM 2014, DTM 2015, DTM 2016, Mercedes-AMG Motorsport
+		*/
+		[ "DTM_2013", "DTM_2014", "DTM_2015", "DTM_2016", "MERCEDES_AMG_MOTORSPORT" ],
+		/*
+		PERF-INDEX 327
+		DTM 2002, DTM 2003
+		*/
+		[ "DTM_2003", "DTM_2002" ],
+		/*
+		PERF-INDEX 333
+		C-Klasse DTM 2005, Mercedes-AMG Motorsport 30 Years of DTM
+		*/
+		[ "DTM_2005", "MERCEDES_AMG_MOTORSPORT_30_YEARS_OF_DTM" ],
+		/*
+		PERF-INDEX 334
+		ADAC Esports GT Masters, ADAC Esports GT Masters 2021, ADAC GT Masters 2013, ADAC GT Masters 2014, ADAC GT Masters 2015, ADAC GT Masters 2018, ADAC GT Masters 2020, ADAC GT Masters 2021, DTM 2021, DTM 2023, DTM 2024, DTM 2025, DTM 2026, DTM Esports 2022, GTR 3
+		*/
+		[ "GT3", "DTM_2026" ],
+		/*
+		PERF-INDEX 347
+		RaceRoom Esports, WTCC 2014, WTCC 2015, WTCC 2016, WTCC 2017
+		*/
+		[ "TC1", "TC1_2014", "RACEROOM_ESPORTS" ],
+		/*
+		PERF-INDEX 360
+		Cayman GT4 Trophy by Manthey-Racing, Super Racer
+		*/
+		[ "CAYMAN_CLUBSPORT", "SUPER_RACER" ],
+		/*
+		PERF-INDEX 361
+		eSports WTCR, Esports WTCR Prologue, Touring Cars Cup, WTCR 2018, WTCR 2019, WTCR 2020, WTCR 2021, WTCR 2022
+		*/
+		[ "TCR", "ESPORTS_WTCR_PROLOGUE", "ESPORTS_WTCR" ]
+	]
 }

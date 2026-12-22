@@ -1,0 +1,975 @@
+[
+  {
+    "PerformanceIndex": 0,
+    "Classes": [
+      {
+        "Id": 10743,
+        "Name": "Safety Cars"
+      }
+    ],
+    "raceroomClassIds": [
+      10743
+    ]
+  },
+  {
+    "PerformanceIndex": 215,
+    "Classes": [
+      {
+        "Id": 5824,
+        "Name": "FR X-17 Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      5824
+    ]
+  },
+  {
+    "PerformanceIndex": 231,
+    "Classes": [
+      {
+        "Id": 10050,
+        "Name": "FR X-22 Cup"
+      },
+      {
+        "Id": 11485,
+        "Name": "FRX-22 Esports"
+      }
+    ],
+    "raceroomClassIds": [
+      10050,
+      11485
+    ]
+  },
+  {
+    "PerformanceIndex": 257,
+    "Classes": [
+      {
+        "Id": 7214,
+        "Name": "FR X-90 Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      7214
+    ]
+  },
+  {
+    "PerformanceIndex": 262,
+    "Classes": [
+      {
+        "Id": 5383,
+        "Name": "FR US Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      5383
+    ]
+  },
+  {
+    "PerformanceIndex": 274,
+    "Classes": [
+      {
+        "Id": 4597,
+        "Name": "FR2 Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      4597
+    ]
+  },
+  {
+    "PerformanceIndex": 288,
+    "Classes": [
+      {
+        "Id": 7765,
+        "Name": "Volkswagen ID. R"
+      }
+    ],
+    "raceroomClassIds": [
+      7765
+    ]
+  },
+  {
+    "PerformanceIndex": 290,
+    "Classes": [
+      {
+        "Id": 1714,
+        "Name": "P1"
+      }
+    ],
+    "raceroomClassIds": [
+      1714
+    ]
+  },
+  {
+    "PerformanceIndex": 293,
+    "Classes": [
+      {
+        "Id": 4121,
+        "Name": "Group C"
+      }
+    ],
+    "raceroomClassIds": [
+      4121
+    ]
+  },
+  {
+    "PerformanceIndex": 294,
+    "Classes": [
+      {
+        "Id": 13129,
+        "Name": "Hypercars"
+      }
+    ],
+    "raceroomClassIds": [
+      13129
+    ]
+  },
+  {
+    "PerformanceIndex": 295,
+    "Classes": [
+      {
+        "Id": 12003,
+        "Name": "Mazda Dpi"
+      }
+    ],
+    "raceroomClassIds": [
+      12003
+    ]
+  },
+  {
+    "PerformanceIndex": 297,
+    "Classes": [
+      {
+        "Id": 9205,
+        "Name": "DTM 2020"
+      },
+      {
+        "Id": 9101,
+        "Name": "DTM 2020 Esport"
+      }
+    ],
+    "raceroomClassIds": [
+      9101,
+      9205
+    ]
+  },
+  {
+    "PerformanceIndex": 307,
+    "Classes": [
+      {
+        "Id": 1685,
+        "Name": "Hillclimb Icons"
+      }
+    ],
+    "raceroomClassIds": [
+      1685
+    ]
+  },
+  {
+    "PerformanceIndex": 312,
+    "Classes": [
+      {
+        "Id": 1923,
+        "Name": "P2"
+      }
+    ],
+    "raceroomClassIds": [
+      1923
+    ]
+  },
+  {
+    "PerformanceIndex": 315,
+    "Classes": [
+      {
+        "Id": 1921,
+        "Name": "DTM 2013"
+      },
+      {
+        "Id": 3086,
+        "Name": "DTM 2014"
+      },
+      {
+        "Id": 4260,
+        "Name": "DTM 2015"
+      },
+      {
+        "Id": 5262,
+        "Name": "DTM 2016"
+      },
+      {
+        "Id": 5634,
+        "Name": "Mercedes-AMG Motorsport"
+      }
+    ],
+    "raceroomClassIds": [
+      1921,
+      3086,
+      4260,
+      5262,
+      5634
+    ]
+  },
+  {
+    "PerformanceIndex": 316,
+    "Classes": [
+      {
+        "Id": 5652,
+        "Name": "FR3 Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      5652
+    ]
+  },
+  {
+    "PerformanceIndex": 321,
+    "Classes": [
+      {
+        "Id": 11055,
+        "Name": "Praga R1"
+      }
+    ],
+    "raceroomClassIds": [
+      11055
+    ]
+  },
+  {
+    "PerformanceIndex": 322,
+    "Classes": [
+      {
+        "Id": 7110,
+        "Name": "Zonda R Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      7110
+    ]
+  },
+  {
+    "PerformanceIndex": 325,
+    "Classes": [
+      {
+        "Id": 8600,
+        "Name": "GTE"
+      }
+    ],
+    "raceroomClassIds": [
+      8600
+    ]
+  },
+  {
+    "PerformanceIndex": 327,
+    "Classes": [
+      {
+        "Id": 13264,
+        "Name": "DTM 2002"
+      },
+      {
+        "Id": 7167,
+        "Name": "DTM 2003"
+      }
+    ],
+    "raceroomClassIds": [
+      7167,
+      13264
+    ]
+  },
+  {
+    "PerformanceIndex": 328,
+    "Classes": [
+      {
+        "Id": 10266,
+        "Name": "Ford Mustang Mach E"
+      }
+    ],
+    "raceroomClassIds": [
+      10266
+    ]
+  },
+  {
+    "PerformanceIndex": 329,
+    "Classes": [
+      {
+        "Id": 1706,
+        "Name": "German Nationals"
+      }
+    ],
+    "raceroomClassIds": [
+      1706
+    ]
+  },
+  {
+    "PerformanceIndex": 330,
+    "Classes": [
+      {
+        "Id": 11990,
+        "Name": "KTM GTX"
+      }
+    ],
+    "raceroomClassIds": [
+      11990
+    ]
+  },
+  {
+    "PerformanceIndex": 331,
+    "Classes": [
+      {
+        "Id": 1687,
+        "Name": "GTR 1"
+      }
+    ],
+    "raceroomClassIds": [
+      1687
+    ]
+  },
+  {
+    "PerformanceIndex": 333,
+    "Classes": [
+      {
+        "Id": 7168,
+        "Name": "C-Klasse DTM 2005"
+      },
+      {
+        "Id": 6794,
+        "Name": "Mercedes-AMG Motorsport 30 Years of DTM"
+      }
+    ],
+    "raceroomClassIds": [
+      6794,
+      7168
+    ]
+  },
+  {
+    "PerformanceIndex": 334,
+    "Classes": [
+      {
+        "Id": 10786,
+        "Name": "ADAC Esports GT Masters"
+      },
+      {
+        "Id": 10049,
+        "Name": "ADAC Esports GT Masters 2021"
+      },
+      {
+        "Id": 2922,
+        "Name": "ADAC GT Masters 2013"
+      },
+      {
+        "Id": 3375,
+        "Name": "ADAC GT Masters 2014"
+      },
+      {
+        "Id": 4516,
+        "Name": "ADAC GT Masters 2015"
+      },
+      {
+        "Id": 7278,
+        "Name": "ADAC GT Masters 2018"
+      },
+      {
+        "Id": 7767,
+        "Name": "ADAC GT Masters 2020"
+      },
+      {
+        "Id": 11566,
+        "Name": "ADAC GT Masters 2021"
+      },
+      {
+        "Id": 10396,
+        "Name": "DTM 2021"
+      },
+      {
+        "Id": 12196,
+        "Name": "DTM 2023"
+      },
+      {
+        "Id": 12770,
+        "Name": "DTM 2024"
+      },
+      {
+        "Id": 13136,
+        "Name": "DTM 2025"
+      },
+      {
+        "Id": 13571,
+        "Name": "DTM 2026"
+      },
+      {
+        "Id": 10917,
+        "Name": "DTM Esports 2022"
+      },
+      {
+        "Id": 1703,
+        "Name": "GTR 3"
+      }
+    ],
+    "raceroomClassIds": [
+      1703,
+      2922,
+      3375,
+      4516,
+      7278,
+      7767,
+      10049,
+      10396,
+      10786,
+      10917,
+      11566,
+      12196,
+      12770,
+      13136,
+      13571
+    ]
+  },
+  {
+    "PerformanceIndex": 335,
+    "Classes": [
+      {
+        "Id": 1713,
+        "Name": "GTO Classics"
+      }
+    ],
+    "raceroomClassIds": [
+      1713
+    ]
+  },
+  {
+    "PerformanceIndex": 336,
+    "Classes": [
+      {
+        "Id": 1704,
+        "Name": "GTR 2"
+      }
+    ],
+    "raceroomClassIds": [
+      1704
+    ]
+  },
+  {
+    "PerformanceIndex": 337,
+    "Classes": [
+      {
+        "Id": 7075,
+        "Name": "DTM 1995"
+      }
+    ],
+    "raceroomClassIds": [
+      7075
+    ]
+  },
+  {
+    "PerformanceIndex": 338,
+    "Classes": [
+      {
+        "Id": 4867,
+        "Name": "Tatuus F4 Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      4867
+    ]
+  },
+  {
+    "PerformanceIndex": 339,
+    "Classes": [
+      {
+        "Id": 8248,
+        "Name": "GT2"
+      }
+    ],
+    "raceroomClassIds": [
+      8248
+    ]
+  },
+  {
+    "PerformanceIndex": 340,
+    "Classes": [
+      {
+        "Id": 5234,
+        "Name": "Audi TT RS cup"
+      }
+    ],
+    "raceroomClassIds": [
+      5234
+    ]
+  },
+  {
+    "PerformanceIndex": 342,
+    "Classes": [
+      {
+        "Id": 6345,
+        "Name": "Porsche 991.2 GT3 Cup"
+      },
+      {
+        "Id": 12302,
+        "Name": "Porsche 992 GT3 Cup"
+      },
+      {
+        "Id": 7982,
+        "Name": "Porsche Carrera Cup Deutschland 2019"
+      },
+      {
+        "Id": 12015,
+        "Name": "Porsche Carrera Cup Deutschland 2023"
+      },
+      {
+        "Id": 12969,
+        "Name": "Porsche Carrera Cup North America 2024"
+      },
+      {
+        "Id": 8165,
+        "Name": "Porsche Carrera Cup Scandinavia"
+      },
+      {
+        "Id": 8681,
+        "Name": "Porsche Esports Malaysia"
+      }
+    ],
+    "raceroomClassIds": [
+      6345,
+      7982,
+      8165,
+      8681,
+      12015,
+      12302,
+      12969
+    ]
+  },
+  {
+    "PerformanceIndex": 345,
+    "Classes": [
+      {
+        "Id": 1708,
+        "Name": "Group 5"
+      }
+    ],
+    "raceroomClassIds": [
+      1708
+    ]
+  },
+  {
+    "PerformanceIndex": 346,
+    "Classes": [
+      {
+        "Id": 1717,
+        "Name": "Silhouette Series"
+      }
+    ],
+    "raceroomClassIds": [
+      1717
+    ]
+  },
+  {
+    "PerformanceIndex": 347,
+    "Classes": [
+      {
+        "Id": 6172,
+        "Name": "RaceRoom Esports"
+      },
+      {
+        "Id": 3905,
+        "Name": "WTCC 2014"
+      },
+      {
+        "Id": 4517,
+        "Name": "WTCC 2015"
+      },
+      {
+        "Id": 6036,
+        "Name": "WTCC 2016"
+      },
+      {
+        "Id": 6309,
+        "Name": "WTCC 2017"
+      }
+    ],
+    "raceroomClassIds": [
+      3905,
+      4517,
+      6036,
+      6172,
+      6309
+    ]
+  },
+  {
+    "PerformanceIndex": 348,
+    "Classes": [
+      {
+        "Id": 255,
+        "Name": "Aquila CR1 Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      255
+    ]
+  },
+  {
+    "PerformanceIndex": 349,
+    "Classes": [
+      {
+        "Id": 5385,
+        "Name": "KTM X-Bow RR Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      5385
+    ]
+  },
+  {
+    "PerformanceIndex": 353,
+    "Classes": [
+      {
+        "Id": 8680,
+        "Name": "Shopping Cart"
+      }
+    ],
+    "raceroomClassIds": [
+      8680
+    ]
+  },
+  {
+    "PerformanceIndex": 354,
+    "Classes": [
+      {
+        "Id": 3499,
+        "Name": "DTM 1992"
+      }
+    ],
+    "raceroomClassIds": [
+      3499
+    ]
+  },
+  {
+    "PerformanceIndex": 355,
+    "Classes": [
+      {
+        "Id": 8682,
+        "Name": "CUPRA Leon e-Racer"
+      }
+    ],
+    "raceroomClassIds": [
+      8682
+    ]
+  },
+  {
+    "PerformanceIndex": 356,
+    "Classes": [
+      {
+        "Id": 1710,
+        "Name": "Super Touring"
+      }
+    ],
+    "raceroomClassIds": [
+      1710
+    ]
+  },
+  {
+    "PerformanceIndex": 357,
+    "Classes": [
+      {
+        "Id": 5825,
+        "Name": "GTR 4"
+      }
+    ],
+    "raceroomClassIds": [
+      5825
+    ]
+  },
+  {
+    "PerformanceIndex": 358,
+    "Classes": [
+      {
+        "Id": 10909,
+        "Name": "BMW M2 Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      10909
+    ]
+  },
+  {
+    "PerformanceIndex": 359,
+    "Classes": [
+      {
+        "Id": 2378,
+        "Name": "Procar"
+      }
+    ],
+    "raceroomClassIds": [
+      2378
+    ]
+  },
+  {
+    "PerformanceIndex": 360,
+    "Classes": [
+      {
+        "Id": 6648,
+        "Name": "Cayman GT4 Trophy by Manthey-Racing"
+      },
+      {
+        "Id": 7041,
+        "Name": "Super Racer"
+      }
+    ],
+    "raceroomClassIds": [
+      6648,
+      7041
+    ]
+  },
+  {
+    "PerformanceIndex": 361,
+    "Classes": [
+      {
+        "Id": 8656,
+        "Name": "eSports WTCR"
+      },
+      {
+        "Id": 6783,
+        "Name": "Esports WTCR Prologue"
+      },
+      {
+        "Id": 8660,
+        "Name": "Touring Cars Cup"
+      },
+      {
+        "Id": 7009,
+        "Name": "WTCR 2018"
+      },
+      {
+        "Id": 7844,
+        "Name": "WTCR 2019"
+      },
+      {
+        "Id": 9233,
+        "Name": "WTCR 2020"
+      },
+      {
+        "Id": 10344,
+        "Name": "WTCR 2021"
+      },
+      {
+        "Id": 11317,
+        "Name": "WTCR 2022"
+      }
+    ],
+    "raceroomClassIds": [
+      6783,
+      7009,
+      7844,
+      8656,
+      8660,
+      9233,
+      10344,
+      11317
+    ]
+  },
+  {
+    "PerformanceIndex": 362,
+    "Classes": [
+      {
+        "Id": 1711,
+        "Name": "Drift"
+      }
+    ],
+    "raceroomClassIds": [
+      1711
+    ]
+  },
+  {
+    "PerformanceIndex": 363,
+    "Classes": [
+      {
+        "Id": 4680,
+        "Name": "Audi Sport TT Cup 2015"
+      },
+      {
+        "Id": 5726,
+        "Name": "Audi Sport TT Cup 2016"
+      }
+    ],
+    "raceroomClassIds": [
+      4680,
+      5726
+    ]
+  },
+  {
+    "PerformanceIndex": 364,
+    "Classes": [
+      {
+        "Id": 1922,
+        "Name": "WTCC 2013"
+      }
+    ],
+    "raceroomClassIds": [
+      1922
+    ]
+  },
+  {
+    "PerformanceIndex": 365,
+    "Classes": [
+      {
+        "Id": 7304,
+        "Name": "Group 4"
+      }
+    ],
+    "raceroomClassIds": [
+      7304
+    ]
+  },
+  {
+    "PerformanceIndex": 366,
+    "Classes": [
+      {
+        "Id": 13397,
+        "Name": "Alpine A110 Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      13397
+    ]
+  },
+  {
+    "PerformanceIndex": 369,
+    "Classes": [
+      {
+        "Id": 6344,
+        "Name": "BMW M235i Racing Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      6344
+    ]
+  },
+  {
+    "PerformanceIndex": 376,
+    "Classes": [
+      {
+        "Id": 1712,
+        "Name": "Touring Classics"
+      }
+    ],
+    "raceroomClassIds": [
+      1712
+    ]
+  },
+  {
+    "PerformanceIndex": 378,
+    "Classes": [
+      {
+        "Id": 253,
+        "Name": "FRJ Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      253
+    ]
+  },
+  {
+    "PerformanceIndex": 379,
+    "Classes": [
+      {
+        "Id": 7287,
+        "Name": "Porsche 964 Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      7287
+    ]
+  },
+  {
+    "PerformanceIndex": 383,
+    "Classes": [
+      {
+        "Id": 10977,
+        "Name": "Mazda MX-5 Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      10977
+    ]
+  },
+  {
+    "PerformanceIndex": 384,
+    "Classes": [
+      {
+        "Id": 14240,
+        "Name": "Renault Clio Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      14240
+    ]
+  },
+  {
+    "PerformanceIndex": 385,
+    "Classes": [
+      {
+        "Id": 11564,
+        "Name": "Porsche 944 Turbo Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      11564
+    ]
+  },
+  {
+    "PerformanceIndex": 386,
+    "Classes": [
+      {
+        "Id": 11844,
+        "Name": "Crosslé 9S"
+      }
+    ],
+    "raceroomClassIds": [
+      11844
+    ]
+  },
+  {
+    "PerformanceIndex": 407,
+    "Classes": [
+      {
+        "Id": 9989,
+        "Name": "Truck Racing"
+      }
+    ],
+    "raceroomClassIds": [
+      9989
+    ]
+  },
+  {
+    "PerformanceIndex": 408,
+    "Classes": [
+      {
+        "Id": 8483,
+        "Name": "Group 2"
+      }
+    ],
+    "raceroomClassIds": [
+      8483
+    ]
+  },
+  {
+    "PerformanceIndex": 410,
+    "Classes": [
+      {
+        "Id": 13358,
+        "Name": "NXT Gen Cup"
+      }
+    ],
+    "raceroomClassIds": [
+      13358
+    ]
+  },
+  {
+    "PerformanceIndex": 411,
+    "Classes": [
+      {
+        "Id": 10899,
+        "Name": "Crosslé 90F"
+      }
+    ],
+    "raceroomClassIds": [
+      10899
+    ]
+  }
+]

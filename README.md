@@ -28,6 +28,8 @@ Documents/CrewChiefV4/
 ```
 **Important**: It must be placed in the Documents Folder; otherwise, the next **CC4 update** WILL overwrite it!
 
+<img width="1411" height="779" alt="image" src="https://github.com/user-attachments/assets/aa6676a3-f0e0-49c3-9614-6e126ec3df35" />
+
 ### Performance Index Reference
 
 For the current Performance Index, refer to the following source: [KW Studios Forum](https://forum.kw-studios.com/index.php?threads/performance-index.10084/page-7#post-252813).
